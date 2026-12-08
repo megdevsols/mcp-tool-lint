@@ -1,0 +1,35 @@
+{
+  "tools": [
+    {
+      "name": "get_weather",
+      "title": "Get weather",
+      "description": "Current weather for a city: temperature in Celsius, conditions and wind speed.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "city": { "type": "string", "description": "City name, for example \"Bengaluru\"." }
+        },
+        "required": ["city"]
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "save_note",
+      "title": "Save note",
+      "description": "Save a short text note to the user's notebook and return its id.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": { "type": "string", "description": "The note, up to 2,000 characters." }
+        },
+        "required": ["text"]
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": { "id": { "type": "string" } },
+        "required": ["id"]
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": false }
+    }
+  ]
+}

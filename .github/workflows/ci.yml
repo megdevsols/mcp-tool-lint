@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm test
+      - name: Lint the examples with the CLI
+        run: |
+          node bin/mcp-tool-lint.js examples/good-tools.json
+          if node bin/mcp-tool-lint.js examples/bad-tools.json; then echo "bad example should fail"; exit 1; fi
